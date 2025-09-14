@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Matrix Inverse Calculator</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #ddd;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 50px;
+    }
+    table {
+      margin: 10px auto;
+      border-collapse: collapse;
+    }
+    td input {
+      width: 50px;
+      text-align: center;
+      padding: 5px;
+    }
+    .btn {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px 5px;
+      cursor: pointer;
+      border: none;
+      color: rgb(11, 11, 11);
+      border-radius: 5px;
+    }
+    .btn-calculate { background-color: rgb(5, 5, 5); color: #00c9ff; }
+    .btn-calculate:hover {
+      background: #00c9ff;
+      color: #000;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #00c9ff;
+    }
+    .btn-clear { background-color: rgb(10, 9, 9); color: #00c9ff; }
+    .btn-clear:hover {
+      background-color: #00c9ff;
+      color: black;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #00c9ff;
+    }
+    .btn-help { background-color: rgb(15, 16, 15); color: #00c9ff; }
+    .btn-help:hover {
+      background-color: #00c9ff;
+      color: black;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #00c9ff;
+    }
+    .result-box {
+      margin: 20px auto;
+      padding: 10px;
+      border: 2px solid black;
+      width: fit-content;
+      display: inline-block;
+      font-size: 18px;
+      font-weight: bold;
+      background-color: #00c9ff;
+      color: black;
+    }
+    .result-box table {
+      margin-top: 10px;
+      color: #000;
+      border: 1px solid #333;
+    }
+    .result-box td {
+      padding: 5px;
+      background-color: white;
+      border: 1px solid #ddd;
+    }
+    .help-box {
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, 0);
+      width: 300px;
+      padding: 20px;
+      background-color: white;
+      color: black;
+      border: 2px solid black;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      display: none;
+    }
+    .btn-close {
+      background-color: gray;
+      padding: 5px 15px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      color: white;
+      margin-top: 10px;
+    }
+    .error-message {
+      color: rgb(63, 210, 251);
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Matrix Inverse Calculator</h2>
+
+  <label>Matrix Size: </label>
+  <select id="matrixSize" onchange="generateMatrix()">
+    <option value="2">2x2</option>
+    <option value="3">3x3</option>
+    <option value="4">4x4</option>
+  </select>
+
+  <h3>Matrix A</h3>
+  <div id="matrixA"></div>
+
+  <button class="btn btn-calculate" onclick="calculateInverse()">Calculate</button>
+  <button class="btn btn-clear" onclick="clearMatrix()">Clear</button>
+  <button class="btn btn-help" onclick="toggleHelp()">Help</button>
+
+  <div id="error" class="error-message"></div>
+
+  <h3>Result</h3>
+  <div id="result" class="result-box">Result will appear here</div>
+
+  <!-- Help Box -->
+  <div id="helpBox" class="help-box">
+    <h3>How to Use</h3>
+    <p>1. Select a matrix size (2x2, 3x3, or 4x4) from the dropdown.</p>
+    <p>2. Enter values in Matrix A.</p>
+    <p>3. Click <strong>Calculate</strong> to compute its inverse.</p>
+    <p>4. Click <strong>Clear</strong> to reset the values.</p>
+    <button class="btn btn-close" onclick="toggleHelp()">Close</button>
+  </div>
+
+  <script>
+    function generateMatrix() {
+      const size = parseInt(document.getElementById("matrixSize").value);
+      const container = document.getElementById("matrixA");
+      container.innerHTML = "";
+      const table = document.createElement("table");
+
+      for (let i = 0; i < size; i++) {
+        const row = document.createElement("tr");
+        for (let j = 0; j < size; j++) {
+          const cell = document.createElement("td");
+          const input = document.createElement("input");
+          input.type = "number";
+          input.id = "m" + i + j;
+          input.min = "-100";
+          cell.appendChild(input);
+          row.appendChild(cell);
+        }
+        table.appendChild(row);
+      }
+
+      container.appendChild(table);
+      document.getElementById("result").innerHTML = "Result will appear here";
+      document.getElementById("error").innerText = "";
+    }
+
+    function calculateInverse() {
+      const size = parseInt(document.getElementById("matrixSize").value);
+      const matrix = [];
+      let hasEmpty = false;
+
+      for (let i = 0; i < size; i++) {
+        matrix[i] = [];
+        for (let j = 0; j < size; j++) {
+          const input = document.getElementById("m" + i + j);
+          input.style.border = ""; // clear previous error
+          if (input.value.trim() === "") {
+            hasEmpty = true;
+          }
+          matrix[i][j] = parseFloat(input.value) || 0;
+        }
+      }
+
+      if (hasEmpty) {
+        document.getElementById("error").innerText = "Error: Please fill in all matrix fields.";
+        document.getElementById("result").innerText = "Result will appear here";
+        return;
+      }
+
+      try {
+        const inverse = math.inv(matrix);
+        document.getElementById("error").innerText = "";
+        displayResult(inverse);
+      } catch (err) {
+        document.getElementById("error").innerText = "Error: Matrix is not invertible.";
+        document.getElementById("result").innerText = "Result will appear here";
+      }
+    }
+
+    function displayResult(matrix) {
+      const resultContainer = document.getElementById("result");
+      resultContainer.innerHTML = "<table></table>";
+      const table = resultContainer.querySelector("table");
+
+      for (let i = 0; i < matrix.length; i++) {
+        const row = document.createElement("tr");
+        for (let j = 0; j < matrix[i].length; j++) {
+          const cell = document.createElement("td");
+          cell.textContent = parseFloat(matrix[i][j].toFixed(4));
+          row.appendChild(cell);
+        }
+        table.appendChild(row);
+      }
+    }
+
+    function clearMatrix() {
+      const size = parseInt(document.getElementById("matrixSize").value);
+      for (let i = 0; i < size; i++) {
+        for (let j = 0; j < size; j++) {
+          const input = document.getElementById("m" + i + j);
+          input.value = '';
+          input.style.border = '';
+        }
+      }
+      document.getElementById("result").innerHTML = "Result will appear here";
+      document.getElementById("error").innerText = "";
+    }
+
+    function toggleHelp() {
+      const helpBox = document.getElementById("helpBox");
+      helpBox.style.display = helpBox.style.display === "none" || helpBox.style.display === "" ? "block" : "none";
+    }
+
+    generateMatrix(); // Initialize on load
+  </script>
+</body>
+</html>

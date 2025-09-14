@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Matrix Transpose Calculator</title>
+  <style>
+    body {
+      background : linear-gradient(135deg, #0f2027, #203a43, #2c5364);      color: #ddd;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 50px;
+    }
+    table {
+      margin: 10px auto;
+      border-collapse: collapse;
+    }
+    td input {
+      width: 50px;
+      text-align: center;
+      padding: 5px;
+    }
+    .btn {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px 5px;
+      cursor: pointer;
+      border: none;
+      color: rgb(11, 11, 11);
+      border-radius: 5px;
+    }
+    .btn-calculate { background-color: rgb(5, 5, 5);
+    color:#00c9ff; }
+    .btn-calculate:hover {  background: #00c9ff;
+      color: #000;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #00c9ff;}
+    .btn-clear { background-color: rgb(10, 9, 9);color:#00c9ff; }
+    .btn-clear:hover { background-color: #00c9ff;color:black; transform: scale(1.1);
+      box-shadow: 0 0 15px #00c9ff;}
+    .btn-help { background-color: rgb(15, 16, 15); color:#00c9ff;}
+    .btn-help:hover { background-color: #00c9ff;color:black ;transform: scale(1.1);
+      box-shadow: 0 0 15px #00c9ff;}
+    .result-box {
+      margin: 20px auto;
+      padding: 10px;
+      border: 2px solid black;
+      width: fit-content;
+      display: inline-block;
+      font-size: 18px;
+      font-weight: bold;
+      background-color:#00c9ff;
+      color:black;
+    }
+    .result-box table {
+      margin-top: 10px;
+      color:#000;
+      border: 1px solid #333;
+    }
+    .result-box td {
+      padding: 5px;
+      background-color: white;
+      border: 1px solid #ddd;
+    }
+    .help-box {
+      position: fixed;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, 0);
+      width: 300px;
+      padding: 20px;
+      background-color: white;
+      color:black;
+      border: 2px solid black;
+      box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      display: none;
+    }
+    .btn-close {
+      background-color: gray;
+      padding: 5px 15px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      color: white;
+      margin-top: 10px;
+    }
+    .error-message {
+      color: rgb(63, 210, 251);
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Matrix Transpose Calculator</h2>
+
+  <label>Matrix Size: </label>
+  <select id="matrixSize" onchange="generateMatrix()">
+    <option value="2">2x2</option>
+    <option value="3">3x3</option>
+    <option value="4">4x4</option>
+  </select>
+
+  <h3>Matrix A</h3>
+  <div id="matrixA"></div>
+
+  <button class="btn btn-calculate" onclick="calculateTranspose()">Calculate</button>
+  <button class="btn btn-clear" onclick="clearMatrix()">Clear</button>
+  <button class="btn btn-help" onclick="toggleHelp()">Help</button>
+
+  <div id="error" class="error-message"></div>
+
+  <h3>Transpose</h3>
+  <div id="result" class="result-box">Result will appear here</div>
+
+  <div id="helpBox" class="help-box">
+    <h3>How to Use</h3>
+    <p>1. Select a matrix size (2x2 to 4x4).</p>
+    <p>2. Enter values in Matrix A.</p>
+    <p>3. Click <b>Calculate</b> to compute the transpose.</p>
+    <p>4. Click <b>Clear</b> to reset the values.</p>
+    <button class="btn-close" onclick="toggleHelp()">Close</button>
+  </div>
+
+  <script>
+    function generateMatrix() {
+      const size = parseInt(document.getElementById("matrixSize").value);
+      const container = document.getElementById("matrixA");
+      container.innerHTML = "";
+      let table = document.createElement("table");
+
+      for (let i = 0; i < size; i++) {
+        let row = document.createElement("tr");
+        for (let j = 0; j < size; j++) {
+          let cell = document.createElement("td");
+          let input = document.createElement("input");
+          input.type = "number";
+          input.id = `a_${i}_${j}`;
+          cell.appendChild(input);
+          row.appendChild(cell);
+        }
+        table.appendChild(row);
+      }
+      container.appendChild(table);
+      document.getElementById("result").innerHTML = "Result will appear here";
+      document.getElementById("error").innerText = "";
+    }
+
+    function getMatrix(size) {
+      let matrix = [];
+      for (let i = 0; i < size; i++) {
+        matrix[i] = [];
+        for (let j = 0; j < size; j++) {
+          let value = parseFloat(document.getElementById(`a_${i}_${j}`).value);
+          if (isNaN(value)) return null;
+          matrix[i][j] = value;
+        }
+      }
+      return matrix;
+    }
+
+    function calculateTranspose() {
+      document.getElementById("error").innerText = "";
+      const size = parseInt(document.getElementById("matrixSize").value);
+      const matrix = getMatrix(size);
+
+      if (!matrix) {
+        document.getElementById("error").innerText = "Please fill all matrix values.";
+        return;
+      }
+
+      const transpose = matrix[0].map((_, colIndex) => matrix.map(row => row[colIndex]));
+      displayResult(transpose);
+    }
+
+    function displayResult(matrix) {
+      let resultContainer = document.getElementById("result");
+      resultContainer.innerHTML = "<table></table>";
+      let table = resultContainer.querySelector("table");
+
+      for (let i = 0; i < matrix.length; i++) {
+        let row = document.createElement("tr");
+        for (let j = 0; j < matrix[i].length; j++) {
+          let cell = document.createElement("td");
+          cell.textContent = matrix[i][j];
+          row.appendChild(cell);
+        }
+        table.appendChild(row);
+      }
+    }
+
+    function clearMatrix() {
+      const size = parseInt(document.getElementById("matrixSize").value);
+      for (let i = 0; i < size; i++) {
+        for (let j = 0; j < size; j++) {
+          document.getElementById(`a_${i}_${j}`).value = '';
+        }
+      }
+      document.getElementById("result").innerHTML = "Result will appear here";
+      document.getElementById("error").innerText = "";
+    }
+
+    function toggleHelp() {
+      const helpBox = document.getElementById("helpBox");
+      helpBox.style.display = helpBox.style.display === "block" ? "none" : "block";
+    }
+
+    // Initialize
+    generateMatrix();
+  </script>
+</body>
+</html>

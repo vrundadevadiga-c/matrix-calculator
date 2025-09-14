@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Matrix Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+     background : linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      text-align: center;
+    }
+
+    header {
+      background: #00c9ff;
+      background: linear-gradient(to right, #92fe9d, #00c9ff);
+      color: #000;
+      padding: 30px 0;
+      font-size: 2.5em;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      animation: slideDown 1s ease-out;
+    }
+
+    nav {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 15px 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav ul li {
+      position: relative;
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      display: block;
+      color: #00ffff;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      transition: all 0.4s ease;
+      font-weight: bold;
+    }
+    
+
+    nav ul li a:hover {
+      background: #00c9ff;
+      color: #000;
+      transform: scale(1.1);
+      box-shadow: 0 0 10px #00c9ff;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      background: #222;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      border-radius: 6px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+
+    nav ul li:hover .dropdown {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .dropdown li a {
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 20px;
+      display: block;
+    }
+
+    .dropdown li a:hover {
+      background-color: #00c9ff;
+      color: black;
+    }
+
+    .matrix-background {
+      padding: 40px 20px;
+      background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+      background-size: contain;
+      animation: fadeInUp 1s ease;
+    }
+
+    .matrix-background h2 {
+      font-size: 2em;
+      color: #00ffcc;
+      margin-bottom: 15px;
+    }
+
+    .matrix-background p {
+      font-size: 1.1em;
+      color: #e0f7fa;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column;
+      }
+
+      nav ul li {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    Matrix Calculator
+  </header>
+
+  <nav>
+    <ul>
+      <li>
+        <a href="#">Matrix Operations</a>
+        <ul class="dropdown">
+          <li><a href="ad.html">Addition</a></li>
+          <li><a href="sub.html">Subtraction</a></li>
+          <li><a href="mul.html">Matrix Multiplication</a></li>
+          <li><a href="scalar.html">Scalar Multiplication</a></li>
+          <li><a href="tran.html">Transpose</a></li>
+          <li><a href="adjon.html">Adjoint</a></li>
+          <li><a href="det.html">Determinant</a></li>
+          <li><a href="inverse.html">Inverse</a></li>
+          <li><a href="deg.html">Rank</a></li>
+          <li><a href="eigen.html">Eigenvalues & Eigenvectors</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="matrix-background">
+    <h2>Welcome to the Matrix Calculator</h2>
+    <p>Perform operations like addition, multiplication, inverse, transpose, eigenvectors, and more with ease.</p>
+  </section>
+
+</body>
+</html>
